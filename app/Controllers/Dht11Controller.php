@@ -34,13 +34,38 @@ class Dht11Controller extends BaseController
                 ]);
         }
 
+        $temperatura = $this->request->getPost('temperatura');
+$humedad = $this->request->getPost('humedad');
+
+
+// ESTADO TEMPERATURA
+if ($temperatura < 18) {
+    $estadoTemp = 'Baja';
+} elseif ($temperatura <= 30) {
+    $estadoTemp = 'Normal';
+} else {
+    $estadoTemp = 'Alta';
+}
+
+
+// ESTADO HUMEDAD
+if ($humedad < 30) {
+    $estadoHum = 'Baja';
+} elseif ($humedad <= 70) {
+    $estadoHum = 'Normal';
+} else {
+    $estadoHum = 'Alta';
+}
+
         $model = new Dht11Model();
         $data = [
-            'temperatura' => $this->request->getPost('temperatura'),
-            'humedad'     => $this->request->getPost('humedad'),
-            'indice'      => $this->request->getPost('indice'),
-            'fecha' => date('Y-m-d H:i:s'),
-        ];
+    'temperatura' => $temperatura,
+    'humedad' => $humedad,
+    'indice' => $this->request->getPost('indice'),
+    'fecha' => date('Y-m-d H:i:s'),
+    'estado_temperatura' => $estadoTemp,
+    'estado_humedad' => $estadoHum
+];
 
         try {
             $model->insert($data);

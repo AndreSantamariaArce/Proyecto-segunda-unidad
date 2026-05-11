@@ -12,7 +12,14 @@ class Dht11Model extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['temperatura','humedad','indice','fecha'];
+    protected $allowedFields = [
+    'temperatura',
+    'humedad',
+    'indice',
+    'fecha',
+    'estado_temperatura',
+    'estado_humedad'
+];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;

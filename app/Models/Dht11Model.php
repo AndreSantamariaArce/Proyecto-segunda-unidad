@@ -18,7 +18,8 @@ class Dht11Model extends Model
     'indice',
     'fecha',
     'estado_temperatura',
-    'estado_humedad'
+    'estado_humedad',
+    'estado_indice'
 ];
 
     protected bool $allowEmptyInserts = false;

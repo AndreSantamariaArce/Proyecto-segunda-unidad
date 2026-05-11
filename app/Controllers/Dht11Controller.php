@@ -57,12 +57,25 @@ if ($humedad < 30) {
     $estadoHum = 'Alta';
 }
 
+// ESTADO INDICE
+$indice = $this->request->getPost('indice');
+
+if ($indice < 27) {
+    $estadoIndice = 'Baja';
+} elseif ($indice > 35) {
+    $estadoIndice = 'Alta';
+} else {
+    $estadoIndice = 'Normal';
+}
+
         $model = new Dht11Model();
         $data = [
     'temperatura' => $temperatura,
     'humedad' => $humedad,
     'indice' => $this->request->getPost('indice'),
     'fecha' => date('Y-m-d H:i:s'),
+
+    'estado_indice' => $estadoIndice,
     'estado_temperatura' => $estadoTemp,
     'estado_humedad' => $estadoHum
 ];

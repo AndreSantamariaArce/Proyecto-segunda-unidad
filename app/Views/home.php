@@ -113,11 +113,13 @@
 
                 document.getElementById('estadoHum').textContent = ultimo.estado_humedad;
 
+                document.getElementById('estadoIndice').textContent = ultimo.estado_indice;
+
             } catch (error) {
                 console.error('Error:', error);
             } finally {
                 // polling: consulta al servidor cada 15 segundos
-                setTimeout(fetchData, 15000);
+                setTimeout(fetchData, 5000);
             }
 
 const cardTemp = document.getElementById('cardTemp');
@@ -263,66 +265,77 @@ else {
 
         fetchData();
 
-        setInterval(fetchData, 15000);
+        setInterval(fetchData, 5000);
 
     });
-</script>
-
+    </script>
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
 
-        new gridjs.Grid({
-            columns: [
-    'Id',
-    'Temperatura',
-    'Humedad',
-    'Índice',
-    'Estado Temp',
-    'Estado Humedad',
-    'Fecha'
-],
-            server: {
-                url: '/listar',
-                then: data => data.map(item => [
-    Number(item.id),
-    Number(item.temperatura),
-    Number(item.humedad),
-    Number(item.indice),
-    item.estado_temperatura,
-    item.estado_humedad,
-    item.fecha
-])
-            },
-            search: true,
-            sort: true,
-            pagination: {
-                limit: 15,
-                summary: true
-            },
-            className: {
-                table: 'table table-striped table-hover table-sm',
-                thead: 'text-center',
-                tbody: 'text-center'
-            },
-            language: {
-                search: {
-                    placeholder: 'Buscar...'
-                },
-                pagination: {
-                    previous: 'Anterior',
-                    next: 'Siguiente',
-                    showing: 'Mostrando',
-                    results: () => 'registros',
-                    of: 'de',
-                    to: 'a'
-                },
-                loading: 'Cargando...',
-                noRecordsFound: 'No se encontraron registros',
-                error: 'Ocurrió un error al cargar los datos'
-            }
-        }).render(document.getElementById('tabla'));
+    const tabla = new gridjs.Grid({
+        columns: [
+            'Id',
+            'Temperatura',
+            'Humedad',
+            'Índice',
+            'Estado Temp',
+            'Estado Humedad',
+            'Estado Índice',
+            'Fecha'
+        ],
+
+        server: {
+            url: '/listar',
+
+            then: data => data.map(item => [
+
+                Number(item.id),
+
+                Number(item.temperatura),
+
+                Number(item.humedad),
+
+                Number(item.indice),
+
+                item.estado_temperatura,
+
+                item.estado_humedad,
+
+                item.estado_indice,
+
+                item.fecha
+            ])
+        },
+
+        search: true,
+
+        sort: true,
+
+        pagination: {
+            limit: 15,
+            summary: true
+        },
+
+        className: {
+            table: 'table table-striped table-hover table-sm',
+            thead: 'text-center',
+            tbody: 'text-center'
+        }
 
     });
+
+    tabla.render(document.getElementById('tabla'));
+
+    // RECARGAR TABLA AUTOMÁTICAMENTE
+    setInterval(() => {
+
+        document.getElementById('tabla').innerHTML = '';
+
+        tabla.render(document.getElementById('tabla'));
+
+    }, 5000);
+
+});
 </script>
 
 </body>

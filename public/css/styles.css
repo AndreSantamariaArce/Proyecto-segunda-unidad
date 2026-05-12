@@ -1,0 +1,59 @@
+/* FOOTER */
+#main-footer {
+    transition: all 1.2s ease;
+}
+
+.hot-theme #main-footer {
+    background: rgba(74, 0, 0, 0.95) !important;
+    border-top: 1px solid #ff5722;
+}
+
+.beach-theme #main-footer {
+    background: rgba(0, 51, 102, 0.95) !important;
+    border-top: 1px solid #00bcd4;
+}
+
+.cold-theme #main-footer {
+    background: rgba(10, 31, 61, 0.95) !important;
+    border-top: 1px solid #4fc3f7;
+}
+
+.hover-text-white:hover {
+    color: white !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* ====================== TEMAS DINÁMICOS ====================== */
+.hot-theme {
+    background: linear-gradient(135deg, #4a0000, #ff5722) !important;
+}
+
+.beach-theme {
+    background: linear-gradient(135deg, #003366, #00b4d8) !important;
+}
+
+.cold-theme {
+    background: linear-gradient(135deg, #0a1f3d, #81d4fa) !important;
+}
+
+/* Transición suave */
+body {
+    transition: background 1.8s ease;
+}
+
+/* Adaptar navbar y footer */
+.hot-theme #main-navbar,
+.hot-theme #main-footer {
+    background: rgba(74, 0, 0, 0.95) !important;
+}
+
+.beach-theme #main-navbar,
+.beach-theme #main-footer {
+    background: rgba(0, 51, 102, 0.95) !important;
+}
+
+.cold-theme #main-navbar,
+.cold-theme #main-footer {
+    background: rgba(10, 31, 61, 0.95) !important;
+}

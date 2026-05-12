@@ -5,47 +5,47 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeIgniter - IoT</title>
+    <title>Estación Climática DHT11</title>
+    
     <link rel="stylesheet" href="<?= base_url('assets/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/styles.css') ?>">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-<!-- Grid.js -->
-    <link
-      href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css"
-      rel="stylesheet"
-    />
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-fire@3/tsparticles.preset.fire.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@3/tsparticles.preset.snow.min.js"></script>
 
+    <!-- Grid.js -->
+    <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
     <script src="https://unpkg.com/gridjs/dist/gridjs.umd.js"></script>
 
     <script type="module" src="<?= base_url('assets/app.js') ?>"></script>
 </head>
 
+<body class="d-flex flex-column h-100" id="body">
 
-<body class="d-flex flex-column h-100">
+    <!-- Fondo de partículas -->
+    <div id="tsparticles" style="position: fixed; inset: 0; z-index: -1; pointer-events: none;"></div>
+
     <header>
-        <nav class="navbar bg-dark navbar-expand-md" data-bs-theme="dark">
-            <div class="container">
-                <a class="navbar-brand" href="#">IoT</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="#">Elemento</a></li>
-                        <li class="nav-item dropdown">
-                            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Lista
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Elemento 1</a></li>
-                                <li><a class="dropdown-item" href="#">Elemento 2</a></li>
-                                <li><a class="dropdown-item" href="#">Elemento 3</a></li>
-                            </ul>
-                        </li>
-                    </ul>
+        <nav class="navbar shadow-lg" id="main-navbar" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);">
+            <div class="container-fluid px-4 py-3">
+
+                <!-- Título / Logo (solo texto, no es botón) -->
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-temperature-high fa-3x text-warning"></i>
+                    <div>
+                        <h4 class="mb-0 fw-bold text-white">ESTACIÓN CLIMÁTICA</h4>
+                        <small class="text-light opacity-75">DHT11 • Internet of Things</small>
+                    </div>
                 </div>
+                </div>
+
             </div>
         </nav>
     </header>
 
     <main class="flex-shrink-0">
-        <div class="container my-3">
+        <div class="container my-4">

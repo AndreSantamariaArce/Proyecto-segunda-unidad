@@ -432,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
             },
 
             {
-                name: 'Temperatura',
+                name: '🌡 Temperatura',
                 formatter: cell => gridjs.html(`
                     <strong>${parseFloat(cell).toFixed(1)} °C</strong>
                 `)
